@@ -1,0 +1,12 @@
+{
+  "id": "A24_rpe_forgetting_correctness",
+  "tag": "A24_rpe_forgetting_correctness",
+  "model": "e-xkt",
+  "description": "A1 with a learned per-step RPE forgetting gate and the gate-specific stop-gradient removed so correctness loss can train the recurrent response-process state through forgetting.",
+  "base_best_config": "configs/selected/assist2009_exkt.json",
+  "overrides": {
+    "forgetting_mode": "rpe",
+    "rpe_gradient_policy": "detached",
+    "forgetting_gradient_policy": "correctness"
+  }
+}

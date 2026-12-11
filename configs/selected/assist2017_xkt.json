@@ -1,0 +1,18 @@
+{
+  "dataset": "assist2017",
+  "model": "xkt",
+  "study_name": "assist2017_seed42_xkt",
+  "best_trial": 44,
+  "best_params": {
+    "lr": 0.002966703588632071,
+    "weight_decay": 0.00005251029608121796,
+    "c_theta": 3.5
+  },
+  "resolved_config": {
+    "lr": 0.002966703588632071,
+    "weight_decay": 0.00005251029608121796,
+    "c_theta": 3.5,
+    "softmax_slp": false,
+    "normalise_slp": false
+  }
+}

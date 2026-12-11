@@ -1,0 +1,12 @@
+{
+  "id": "A20_soft_kc_tag_loss",
+  "tag": "A20_soft_kc_tag_loss",
+  "model": "e-xkt",
+  "description": "Full e-XKT with unrestricted KC attention constrained by tag-set log loss and expert-tag recency.",
+  "base_best_config": "configs/selected/assist2009_exkt.json",
+  "overrides": {
+    "kc_attention_mode": "soft",
+    "kc_recency_mode": "expert",
+    "lambda_kc_alignment": 0.1
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "dataset": "synthetic5",
+  "model": "e-xkt",
+  "study_name": "synthetic5-pxkt-v1",
+  "best_trial": 21,
+  "best_params": {
+    "lr": 0.0022284943768874983,
+    "weight_decay": 0.000054112832142040895,
+    "c_theta": 3.5,
+    "lambda_item_disc_mean": 0.1
+  },
+  "resolved_config": {
+    "lr": 0.0022284943768874983,
+    "weight_decay": 0.000054112832142040895,
+    "c_theta": 3.5,
+    "lambda_rt": 0,
+    "lambda_item_disc_mean": 0.1,
+    "lambda_difficulty_mean": 0,
+    "lambda_kc_alignment": 0,
+    "use_item_disc": true,
+    "use_dina": true,
+    "use_aux_time": false,
+    "use_rt_in_amp": false,
+    "use_engagement": true,
+    "eng_hidden_dim": 64,
+    "tanh_difficulty": false,
+    "kc_attention_mode": "hard",
+    "kc_recency_mode": "expert"
+  }
+}

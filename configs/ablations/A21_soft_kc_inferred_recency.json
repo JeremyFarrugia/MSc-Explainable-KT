@@ -1,0 +1,12 @@
+{
+  "id": "A21_soft_kc_inferred_recency",
+  "tag": "A21_soft_kc_inferred_recency",
+  "model": "e-xkt",
+  "description": "Full e-XKT with tag-set-constrained soft KC attention and live inferred-attention recency.",
+  "base_best_config": "configs/selected/assist2009_exkt.json",
+  "overrides": {
+    "kc_attention_mode": "soft",
+    "kc_recency_mode": "inferred",
+    "lambda_kc_alignment": 0.1
+  }
+}

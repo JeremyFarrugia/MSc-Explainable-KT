@@ -1,0 +1,10 @@
+{
+  "id": "A3_no_dina",
+  "tag": "A3_no_dina",
+  "model": "e-xkt",
+  "description": "Full e-XKT with DINA-style slip/guess modulation disabled.",
+  "base_best_config": "configs/selected/assist2009_exkt.json",
+  "overrides": {
+    "use_dina": false
+  }
+}

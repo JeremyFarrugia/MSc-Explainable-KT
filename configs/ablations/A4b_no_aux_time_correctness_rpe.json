@@ -1,0 +1,11 @@
+{
+  "id": "A4b_no_aux_time_correctness_rpe",
+  "tag": "A4b_no_aux_time_correctness_rpe",
+  "model": "e-xkt",
+  "description": "A4 counterpart without ART where correctness gradients reach the RPE through the existing slip and internalisation heads.",
+  "base_best_config": "configs/selected/assist2009_exkt.json",
+  "overrides": {
+    "use_aux_time": false,
+    "rpe_gradient_policy": "correctness"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "A2_no_item_disc",
+  "tag": "A2_no_item_disc",
+  "model": "e-xkt",
+  "description": "Full e-XKT with item discrimination disabled.",
+  "base_best_config": "configs/selected/assist2009_exkt.json",
+  "overrides": {
+    "use_item_disc": false
+  }
+}

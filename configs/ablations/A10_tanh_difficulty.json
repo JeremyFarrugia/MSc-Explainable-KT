@@ -1,0 +1,10 @@
+{
+  "id": "A10_tanh_difficulty",
+  "tag": "A10_tanh_difficulty",
+  "model": "e-xkt",
+  "description": "Full e-XKT with tanh-based item difficulty activation enabled.",
+  "base_best_config": "configs/selected/assist2009_exkt.json",
+  "overrides": {
+    "tanh_difficulty": true
+  }
+}

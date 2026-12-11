@@ -1,0 +1,11 @@
+{
+  "id": "A13_no_dina_tanh_difficulty",
+  "tag": "A13_no_dina_tanh_difficulty",
+  "model": "e-xkt",
+  "description": "Full e-XKT with DINA disabled and tanh-based item difficulty enabled.",
+  "base_best_config": "configs/selected/assist2009_exkt.json",
+  "overrides": {
+    "use_dina": false,
+    "tanh_difficulty": true
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "A22_wider_guess_ceiling",
+  "tag": "A22_wider_guess_ceiling",
+  "model": "e-xkt",
+  "description": "A1 sensitivity analysis with the item-level guessing ceiling widened from 0.15 to 0.5.",
+  "base_best_config": "configs/selected/assist2009_exkt.json",
+  "overrides": {
+    "guess_ceiling": 0.5
+  }
+}

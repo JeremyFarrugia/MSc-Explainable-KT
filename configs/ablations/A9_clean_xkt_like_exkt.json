@@ -1,0 +1,12 @@
+{
+  "id": "A9_clean_xkt_like_exkt",
+  "tag": "A9_clean_xkt_like_exkt",
+  "model": "e-xkt",
+  "description": "Clean XKT-like e-XKT code-path baseline without engagement, DINA, or auxiliary time prediction.",
+  "base_best_config": "configs/selected/assist2009_exkt.json",
+  "overrides": {
+    "use_engagement": false,
+    "use_dina": false,
+    "use_aux_time": false
+  }
+}

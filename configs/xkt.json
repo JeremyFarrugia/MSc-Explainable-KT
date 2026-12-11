@@ -1,0 +1,13 @@
+{
+    "_comment": "XKT training defaults. Keys match argparse dest names (underscored). CLI flags always override these.",
+    "epochs": 50,
+    "batch_size": 32,
+    "lr": 1e-3,
+    "weight_decay": 1e-5,
+    "grad_clip": 1.0,
+    "max_seq_len": 200,
+    "min_seq_len": 10,
+    "seed": 42,
+    "val_metric": "global",
+    "c_theta": 1.0
+}

@@ -1,0 +1,11 @@
+{
+  "id": "A18_centered_tanh_difficulty",
+  "tag": "A18_centered_tanh_difficulty",
+  "model": "e-xkt",
+  "description": "Full e-XKT with tanh item difficulty and a mean-zero difficulty regularisation term.",
+  "base_best_config": "configs/selected/assist2009_exkt.json",
+  "overrides": {
+    "tanh_difficulty": true,
+    "lambda_difficulty_mean": 0.1
+  }
+}

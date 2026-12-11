@@ -1,0 +1,271 @@
+{
+  "version": 3,
+  "description": "Additional sensitivity analyses and extensions building on the initial plan.",
+  "sections": ["predictive", "latent", "ablations", "repetitions", "synthetic5", "within_kc"],
+  "seed": 42,
+  "bootstrap_replicates": 2000,
+  "confidence_level": 0.95,
+  "datasets": {
+    "assist2009": {
+      "ablation_batch": "outputs/cv/ablations/initial-ablations",
+      "latent_report": "outputs/cv/latent_validation/assist2009-latents-v2",
+      "irt_run": "outputs/cv/irt_baselines/initial-ablations-irt-v2",
+      "learning_run": "outputs/cv/learning_factor_baselines/initial-ablations-learning-factors",
+      "repetition_batches": {
+        "42": "outputs/cv/ablations/initial-ablations",
+        "43": "outputs/cv/ablations/assist2009-repetition-seed43",
+        "44": "outputs/cv/ablations/assist2009-repetition-seed44",
+        "45": "outputs/cv/ablations/assist2009-repetition-seed45",
+        "46": "outputs/cv/ablations/assist2009-repetition-seed46"
+      }
+    },
+    "assist2017": {
+      "ablation_batch": "outputs/cv/ablations/assist2017-ablations",
+      "latent_report": "outputs/cv/latent_validation/assist2017-latents-v2",
+      "irt_run": "outputs/cv/irt_baselines/assist2017-irt-v2",
+      "learning_run": "outputs/cv/learning_factor_baselines/assist2017-learning-factors",
+      "repetition_batches": {
+        "42": "outputs/cv/ablations/assist2017-ablations",
+        "43": "outputs/cv/ablations/assist2017-repetition-seed43",
+        "44": "outputs/cv/ablations/assist2017-repetition-seed44",
+        "45": "outputs/cv/ablations/assist2017-repetition-seed45",
+        "46": "outputs/cv/ablations/assist2017-repetition-seed46"
+      }
+    }
+  },
+  "real_comparison": {
+    "id": "pxkt_vs_xkt",
+    "candidate": "A1_exkt_full",
+    "reference": "M1_xkt_baseline",
+    "metrics": [
+      {"name": "auc_global", "direction": "higher", "family": "real_auc_primary", "scope": "primary", "noninferiority_margins": [0.005, 0.01, 0.02]},
+      {"name": "auc_macro", "direction": "higher", "family": "real_macro_auc_secondary", "scope": "secondary"},
+      {"name": "log_loss", "direction": "lower", "family": "real_probability_secondary", "scope": "secondary"},
+      {"name": "brier", "direction": "lower", "family": "real_probability_secondary", "scope": "secondary"},
+      {"name": "ece", "direction": "lower", "family": "real_calibration_secondary", "scope": "secondary"},
+      {"name": "calibration_slope_error", "direction": "lower", "family": "real_calibration_secondary", "scope": "secondary"}
+    ]
+  },
+  "real_ablation_comparisons": [
+    {
+      "id": "wider_guess_ceiling_vs_a1",
+      "candidate": "A22_wider_guess_ceiling",
+      "reference": "A1_exkt_full",
+      "metrics": [
+        {"name": "auc_global", "direction": "higher", "family": "real_extension_auc", "scope": "post_hoc_sensitivity"},
+        {"name": "auc_macro", "direction": "higher", "family": "real_extension_auc", "scope": "post_hoc_sensitivity"},
+        {"name": "log_loss", "direction": "lower", "family": "real_extension_probability", "scope": "post_hoc_sensitivity"},
+        {"name": "brier", "direction": "lower", "family": "real_extension_probability", "scope": "post_hoc_sensitivity"},
+        {"name": "ece", "direction": "lower", "family": "real_extension_calibration", "scope": "post_hoc_sensitivity"},
+        {"name": "calibration_slope_error", "direction": "lower", "family": "real_extension_calibration", "scope": "post_hoc_sensitivity"}
+      ]
+    },
+    {
+      "id": "correctness_rpe_vs_detached_no_art",
+      "candidate": "A4b_no_aux_time_correctness_rpe",
+      "reference": "A4_no_aux_time",
+      "metrics": [
+        {"name": "auc_global", "direction": "higher", "family": "real_extension_auc", "scope": "post_hoc_mechanism"},
+        {"name": "auc_macro", "direction": "higher", "family": "real_extension_auc", "scope": "post_hoc_mechanism"},
+        {"name": "log_loss", "direction": "lower", "family": "real_extension_probability", "scope": "post_hoc_mechanism"},
+        {"name": "brier", "direction": "lower", "family": "real_extension_probability", "scope": "post_hoc_mechanism"},
+        {"name": "ece", "direction": "lower", "family": "real_extension_calibration", "scope": "post_hoc_mechanism"},
+        {"name": "calibration_slope_error", "direction": "lower", "family": "real_extension_calibration", "scope": "post_hoc_mechanism"}
+      ]
+    },
+    {
+      "id": "correctness_rpe_no_art_vs_a1",
+      "candidate": "A4b_no_aux_time_correctness_rpe",
+      "reference": "A1_exkt_full",
+      "metrics": [
+        {"name": "auc_global", "direction": "higher", "family": "real_extension_auc", "scope": "post_hoc_sensitivity"},
+        {"name": "auc_macro", "direction": "higher", "family": "real_extension_auc", "scope": "post_hoc_sensitivity"},
+        {"name": "log_loss", "direction": "lower", "family": "real_extension_probability", "scope": "post_hoc_sensitivity"},
+        {"name": "brier", "direction": "lower", "family": "real_extension_probability", "scope": "post_hoc_sensitivity"},
+        {"name": "ece", "direction": "lower", "family": "real_extension_calibration", "scope": "post_hoc_sensitivity"},
+        {"name": "calibration_slope_error", "direction": "lower", "family": "real_extension_calibration", "scope": "post_hoc_sensitivity"}
+      ]
+    }
+  ],
+  "latent_analyses": [
+    {"id": "item_difficulty_vs_irt1pl", "kind": "item_difficulty", "metric": "item_difficulty_spearman_with_irt1pl", "correlation": "spearman", "sampling": "global_entity_cluster", "family": "latent_construct_primary", "scope": "primary"},
+    {"id": "kc_difficulty_vs_pfa", "kind": "kc_difficulty", "metric": "kc_difficulty_spearman_with_pfa", "correlation": "spearman", "sampling": "global_entity_cluster", "family": "latent_construct_primary", "scope": "primary"},
+    {"id": "mean_ability_vs_irt1pl", "kind": "ability", "metric": "mean_ability_spearman_with_irt1pl", "correlation": "spearman", "sampling": "fold_stratified_entity", "family": "latent_construct_primary", "scope": "primary"},
+    {"id": "mastery_doa", "kind": "doa", "metric": "doa_macro_kc", "score_name": "neural_raw_mastery", "sampling": "global_entity_cluster", "family": "latent_plausibility_secondary", "scope": "exploratory"}
+  ],
+  "repeated_evaluation": {
+    "enabled": true,
+    "models": ["A1_exkt_full", "M1_xkt_baseline"],
+    "comparison": {
+      "id": "pxkt_vs_xkt_across_fixed_repetitions",
+      "candidate": "A1_exkt_full",
+      "reference": "M1_xkt_baseline",
+      "metrics": [
+        {"name": "auc_global", "direction": "higher", "family": "repeated_auc", "scope": "reproducibility"},
+        {"name": "auc_macro", "direction": "higher", "family": "repeated_auc", "scope": "reproducibility"},
+        {"name": "log_loss", "direction": "lower", "family": "repeated_probability", "scope": "reproducibility"},
+        {"name": "brier", "direction": "lower", "family": "repeated_probability", "scope": "reproducibility"},
+        {"name": "ece", "direction": "lower", "family": "repeated_calibration", "scope": "reproducibility"},
+        {"name": "calibration_slope_error", "direction": "lower", "family": "repeated_calibration", "scope": "reproducibility"}
+      ]
+    },
+    "reproducibility_measures": [
+      {"field": "difficulty", "level": "item", "correlation": "spearman"},
+      {"field": "ability", "level": "student", "correlation": "spearman"},
+      {"field": "mastery_raw", "level": "student_kc", "correlation": "spearman"},
+      {"field": "item_disc", "level": "item", "correlation": "spearman", "models": ["A1_exkt_full"]},
+      {"field": "g_guess", "level": "item", "correlation": "spearman", "models": ["A1_exkt_full"]},
+      {"field": "g_slip", "level": "student", "correlation": "spearman", "models": ["A1_exkt_full"]},
+      {"field": "g_intern", "level": "student", "correlation": "spearman", "models": ["A1_exkt_full"]},
+      {"field": "engagement", "level": "student", "correlation": "spearman", "models": ["A1_exkt_full"]}
+    ]
+  },
+  "synthetic5": {
+    "enabled": true,
+    "run_dir": "outputs/synthetic5/runs/synthetic5-mechanisms-v1",
+    "comparisons": [
+      {
+        "id": "pxkt_vs_xkt_synthetic",
+        "candidate": "P1_pxkt_full",
+        "reference": "M1_xkt",
+        "metrics": [
+          {"name": "auc_global", "direction": "higher", "family": "synthetic_original_primary", "scope": "primary"},
+          {"name": "difficulty_spearman", "direction": "higher", "family": "synthetic_original_primary", "scope": "primary"}
+        ]
+      },
+      {
+        "id": "aligned_vs_unrestricted_routing",
+        "candidate": "P6_soft_routing_aligned",
+        "reference": "P5_soft_routing_unrestricted",
+        "metrics": [
+          {"name": "auc_global", "direction": "higher", "family": "synthetic_original_routing", "scope": "secondary"},
+          {"name": "routing_true_kc_mass_mean", "direction": "higher", "family": "synthetic_original_routing", "scope": "secondary"}
+        ]
+      },
+      {
+        "id": "full_wider_ceiling_vs_original",
+        "candidate": "P1w_pxkt_full_guess050",
+        "reference": "P1_pxkt_full",
+        "metrics": [
+          {"name": "auc_global", "direction": "higher", "family": "synthetic_ceiling_predictive", "scope": "post_hoc_sensitivity"},
+          {"name": "log_loss", "direction": "lower", "family": "synthetic_ceiling_predictive", "scope": "post_hoc_sensitivity"},
+          {"name": "brier", "direction": "lower", "family": "synthetic_ceiling_predictive", "scope": "post_hoc_sensitivity"},
+          {"name": "difficulty_spearman", "direction": "higher", "family": "synthetic_ceiling_recovery", "scope": "post_hoc_sensitivity"},
+          {"name": "guess_mae_from_true_0_25", "direction": "lower", "family": "synthetic_ceiling_recovery", "scope": "post_hoc_sensitivity"}
+        ]
+      },
+      {
+        "id": "no_item_disc_wider_ceiling_vs_original",
+        "candidate": "P2w_no_item_discrimination_guess050",
+        "reference": "P2_no_item_discrimination",
+        "metrics": [
+          {"name": "auc_global", "direction": "higher", "family": "synthetic_ceiling_predictive", "scope": "post_hoc_sensitivity"},
+          {"name": "difficulty_spearman", "direction": "higher", "family": "synthetic_ceiling_recovery", "scope": "post_hoc_sensitivity"},
+          {"name": "guess_mae_from_true_0_25", "direction": "lower", "family": "synthetic_ceiling_recovery", "scope": "post_hoc_sensitivity"}
+        ]
+      },
+      {
+        "id": "no_rpe_wider_ceiling_vs_original",
+        "candidate": "P4w_no_engagement_guess050",
+        "reference": "P4_no_engagement",
+        "metrics": [
+          {"name": "auc_global", "direction": "higher", "family": "synthetic_ceiling_predictive", "scope": "post_hoc_sensitivity"},
+          {"name": "difficulty_spearman", "direction": "higher", "family": "synthetic_ceiling_recovery", "scope": "post_hoc_sensitivity"},
+          {"name": "guess_mae_from_true_0_25", "direction": "lower", "family": "synthetic_ceiling_recovery", "scope": "post_hoc_sensitivity"}
+        ]
+      },
+      {
+        "id": "unrestricted_routing_wider_ceiling_vs_original",
+        "candidate": "P5w_soft_routing_unrestricted_guess050",
+        "reference": "P5_soft_routing_unrestricted",
+        "metrics": [
+          {"name": "auc_global", "direction": "higher", "family": "synthetic_ceiling_predictive", "scope": "post_hoc_sensitivity"},
+          {"name": "difficulty_spearman", "direction": "higher", "family": "synthetic_ceiling_recovery", "scope": "post_hoc_sensitivity"},
+          {"name": "guess_mae_from_true_0_25", "direction": "lower", "family": "synthetic_ceiling_recovery", "scope": "post_hoc_sensitivity"}
+        ]
+      },
+      {
+        "id": "aligned_routing_wider_ceiling_vs_original",
+        "candidate": "P6w_soft_routing_aligned_guess050",
+        "reference": "P6_soft_routing_aligned",
+        "metrics": [
+          {"name": "auc_global", "direction": "higher", "family": "synthetic_ceiling_predictive", "scope": "post_hoc_sensitivity"},
+          {"name": "difficulty_spearman", "direction": "higher", "family": "synthetic_ceiling_recovery", "scope": "post_hoc_sensitivity"},
+          {"name": "guess_mae_from_true_0_25", "direction": "lower", "family": "synthetic_ceiling_recovery", "scope": "post_hoc_sensitivity"}
+        ]
+      },
+      {
+        "id": "a4b_vs_detached_rpe_guess015",
+        "candidate": "P7_a4b_correctness_rpe_guess015",
+        "reference": "P1_pxkt_full",
+        "metrics": [
+          {"name": "auc_global", "direction": "higher", "family": "synthetic_a4b_predictive", "scope": "post_hoc_mechanism"},
+          {"name": "difficulty_spearman", "direction": "higher", "family": "synthetic_a4b_recovery", "scope": "post_hoc_mechanism"},
+          {"name": "mastery_update_specificity_ratio", "direction": "higher", "family": "synthetic_a4b_recovery", "scope": "post_hoc_mechanism"}
+        ]
+      },
+      {
+        "id": "a4b_vs_detached_rpe_guess050",
+        "candidate": "P8_a4b_correctness_rpe_guess050",
+        "reference": "P1w_pxkt_full_guess050",
+        "metrics": [
+          {"name": "auc_global", "direction": "higher", "family": "synthetic_a4b_predictive", "scope": "post_hoc_mechanism"},
+          {"name": "difficulty_spearman", "direction": "higher", "family": "synthetic_a4b_recovery", "scope": "post_hoc_mechanism"},
+          {"name": "mastery_update_specificity_ratio", "direction": "higher", "family": "synthetic_a4b_recovery", "scope": "post_hoc_mechanism"}
+        ]
+      },
+      {
+        "id": "a4b_wider_ceiling_vs_original",
+        "candidate": "P8_a4b_correctness_rpe_guess050",
+        "reference": "P7_a4b_correctness_rpe_guess015",
+        "metrics": [
+          {"name": "auc_global", "direction": "higher", "family": "synthetic_ceiling_predictive", "scope": "post_hoc_sensitivity"},
+          {"name": "difficulty_spearman", "direction": "higher", "family": "synthetic_ceiling_recovery", "scope": "post_hoc_sensitivity"},
+          {"name": "guess_mae_from_true_0_25", "direction": "lower", "family": "synthetic_ceiling_recovery", "scope": "post_hoc_sensitivity"}
+        ]
+      },
+      {
+        "id": "no_item_disc_vs_full_guess050",
+        "candidate": "P2w_no_item_discrimination_guess050",
+        "reference": "P1w_pxkt_full_guess050",
+        "metrics": [
+          {"name": "auc_global", "direction": "higher", "family": "synthetic_wide_mechanism_predictive", "scope": "post_hoc_mechanism"},
+          {"name": "difficulty_spearman", "direction": "higher", "family": "synthetic_wide_mechanism_recovery", "scope": "post_hoc_mechanism"}
+        ]
+      },
+      {
+        "id": "no_rpe_vs_full_guess050",
+        "candidate": "P4w_no_engagement_guess050",
+        "reference": "P1w_pxkt_full_guess050",
+        "metrics": [
+          {"name": "auc_global", "direction": "higher", "family": "synthetic_wide_mechanism_predictive", "scope": "post_hoc_mechanism"},
+          {"name": "difficulty_spearman", "direction": "higher", "family": "synthetic_wide_mechanism_recovery", "scope": "post_hoc_mechanism"}
+        ]
+      },
+      {
+        "id": "aligned_vs_unrestricted_routing_guess050",
+        "candidate": "P6w_soft_routing_aligned_guess050",
+        "reference": "P5w_soft_routing_unrestricted_guess050",
+        "metrics": [
+          {"name": "auc_global", "direction": "higher", "family": "synthetic_wide_routing", "scope": "post_hoc_mechanism"},
+          {"name": "routing_true_kc_mass_mean", "direction": "higher", "family": "synthetic_wide_routing", "scope": "post_hoc_mechanism"}
+        ]
+      }
+    ],
+    "within_kc_comparisons": [
+      {"id": "within_kc_pxkt_vs_xkt", "candidate": "P1_pxkt_full", "reference": "M1_xkt", "metrics": [{"name": "difficulty_spearman", "direction": "higher", "family": "synthetic_within_kc_original", "scope": "exploratory"}, {"name": "difficulty_kendall", "direction": "higher", "family": "synthetic_within_kc_original", "scope": "exploratory"}]},
+      {"id": "within_kc_aligned_vs_unrestricted", "candidate": "P6_soft_routing_aligned", "reference": "P5_soft_routing_unrestricted", "metrics": [{"name": "difficulty_spearman", "direction": "higher", "family": "synthetic_within_kc_original", "scope": "exploratory"}, {"name": "difficulty_kendall", "direction": "higher", "family": "synthetic_within_kc_original", "scope": "exploratory"}]},
+      {"id": "within_kc_full_wider_ceiling_vs_original", "candidate": "P1w_pxkt_full_guess050", "reference": "P1_pxkt_full", "metrics": [{"name": "difficulty_spearman", "direction": "higher", "family": "synthetic_within_kc_extension", "scope": "exploratory"}, {"name": "difficulty_kendall", "direction": "higher", "family": "synthetic_within_kc_extension", "scope": "exploratory"}]},
+      {"id": "within_kc_no_item_disc_wider_vs_original", "candidate": "P2w_no_item_discrimination_guess050", "reference": "P2_no_item_discrimination", "metrics": [{"name": "difficulty_spearman", "direction": "higher", "family": "synthetic_within_kc_extension", "scope": "exploratory"}, {"name": "difficulty_kendall", "direction": "higher", "family": "synthetic_within_kc_extension", "scope": "exploratory"}]},
+      {"id": "within_kc_no_rpe_wider_vs_original", "candidate": "P4w_no_engagement_guess050", "reference": "P4_no_engagement", "metrics": [{"name": "difficulty_spearman", "direction": "higher", "family": "synthetic_within_kc_extension", "scope": "exploratory"}, {"name": "difficulty_kendall", "direction": "higher", "family": "synthetic_within_kc_extension", "scope": "exploratory"}]},
+      {"id": "within_kc_unrestricted_wider_vs_original", "candidate": "P5w_soft_routing_unrestricted_guess050", "reference": "P5_soft_routing_unrestricted", "metrics": [{"name": "difficulty_spearman", "direction": "higher", "family": "synthetic_within_kc_extension", "scope": "exploratory"}, {"name": "difficulty_kendall", "direction": "higher", "family": "synthetic_within_kc_extension", "scope": "exploratory"}]},
+      {"id": "within_kc_aligned_wider_vs_original", "candidate": "P6w_soft_routing_aligned_guess050", "reference": "P6_soft_routing_aligned", "metrics": [{"name": "difficulty_spearman", "direction": "higher", "family": "synthetic_within_kc_extension", "scope": "exploratory"}, {"name": "difficulty_kendall", "direction": "higher", "family": "synthetic_within_kc_extension", "scope": "exploratory"}]},
+      {"id": "within_kc_a4b_vs_detached_015", "candidate": "P7_a4b_correctness_rpe_guess015", "reference": "P1_pxkt_full", "metrics": [{"name": "difficulty_spearman", "direction": "higher", "family": "synthetic_within_kc_extension", "scope": "exploratory"}, {"name": "difficulty_kendall", "direction": "higher", "family": "synthetic_within_kc_extension", "scope": "exploratory"}]},
+      {"id": "within_kc_a4b_vs_detached_050", "candidate": "P8_a4b_correctness_rpe_guess050", "reference": "P1w_pxkt_full_guess050", "metrics": [{"name": "difficulty_spearman", "direction": "higher", "family": "synthetic_within_kc_extension", "scope": "exploratory"}, {"name": "difficulty_kendall", "direction": "higher", "family": "synthetic_within_kc_extension", "scope": "exploratory"}]},
+      {"id": "within_kc_a4b_wider_vs_original", "candidate": "P8_a4b_correctness_rpe_guess050", "reference": "P7_a4b_correctness_rpe_guess015", "metrics": [{"name": "difficulty_spearman", "direction": "higher", "family": "synthetic_within_kc_extension", "scope": "exploratory"}, {"name": "difficulty_kendall", "direction": "higher", "family": "synthetic_within_kc_extension", "scope": "exploratory"}]},
+      {"id": "within_kc_no_item_disc_vs_full_050", "candidate": "P2w_no_item_discrimination_guess050", "reference": "P1w_pxkt_full_guess050", "metrics": [{"name": "difficulty_spearman", "direction": "higher", "family": "synthetic_within_kc_extension", "scope": "exploratory"}, {"name": "difficulty_kendall", "direction": "higher", "family": "synthetic_within_kc_extension", "scope": "exploratory"}]},
+      {"id": "within_kc_no_rpe_vs_full_050", "candidate": "P4w_no_engagement_guess050", "reference": "P1w_pxkt_full_guess050", "metrics": [{"name": "difficulty_spearman", "direction": "higher", "family": "synthetic_within_kc_extension", "scope": "exploratory"}, {"name": "difficulty_kendall", "direction": "higher", "family": "synthetic_within_kc_extension", "scope": "exploratory"}]},
+      {"id": "within_kc_aligned_vs_unrestricted_050", "candidate": "P6w_soft_routing_aligned_guess050", "reference": "P5w_soft_routing_unrestricted_guess050", "metrics": [{"name": "difficulty_spearman", "direction": "higher", "family": "synthetic_within_kc_extension", "scope": "exploratory"}, {"name": "difficulty_kendall", "direction": "higher", "family": "synthetic_within_kc_extension", "scope": "exploratory"}]}
+    ]
+  }
+}

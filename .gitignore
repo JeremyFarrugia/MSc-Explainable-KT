@@ -1,0 +1,33 @@
+# Data and run artefacts are generated locally, never versioned.
+/data/
+/processed/
+/outputs/
+/results/
+/checkpoints/
+/wandb/
+*.csv
+*.csv.gz
+*.parquet
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.pickle
+*.npy
+*.npz
+*.db
+*.sqlite*
+*.log
+/configs/local/
+
+# Local environment and editor files.
+.env
+.env.*
+server.cfg
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.vscode/
+.idea/

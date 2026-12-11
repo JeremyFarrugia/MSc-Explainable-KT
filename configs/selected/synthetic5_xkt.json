@@ -1,0 +1,18 @@
+{
+  "dataset": "synthetic5",
+  "model": "xkt",
+  "study_name": "synthetic5-xkt-v1",
+  "best_trial": 27,
+  "best_params": {
+    "lr": 0.002466617061125639,
+    "weight_decay": 0.0000236403925627394,
+    "c_theta": 4
+  },
+  "resolved_config": {
+    "lr": 0.002466617061125639,
+    "weight_decay": 0.0000236403925627394,
+    "c_theta": 4,
+    "softmax_slp": false,
+    "normalise_slp": false
+  }
+}

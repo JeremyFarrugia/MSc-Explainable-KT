@@ -1,0 +1,18 @@
+{
+  "dataset": "assist2009",
+  "model": "xkt",
+  "study_name": "xkt-tune-v1",
+  "best_trial": 41,
+  "best_params": {
+    "lr": 0.0004591893287773515,
+    "weight_decay": 0.000012444497076062355,
+    "c_theta": 3.5
+  },
+  "resolved_config": {
+    "lr": 0.0004591893287773515,
+    "weight_decay": 0.000012444497076062355,
+    "c_theta": 3.5,
+    "softmax_slp": false,
+    "normalise_slp": false
+  }
+}

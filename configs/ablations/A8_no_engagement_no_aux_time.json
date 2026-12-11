@@ -1,0 +1,11 @@
+{
+  "id": "A8_no_engagement_no_aux_time",
+  "tag": "A8_no_engagement_no_aux_time",
+  "model": "e-xkt",
+  "description": "e-XKT with both engagement GRU and auxiliary response-time prediction disabled.",
+  "base_best_config": "configs/selected/assist2009_exkt.json",
+  "overrides": {
+    "use_engagement": false,
+    "use_aux_time": false
+  }
+}

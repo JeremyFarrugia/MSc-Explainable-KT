@@ -1,0 +1,14 @@
+{
+    "_comment": "PEBG pre-training defaults. Dataset-local processed/output paths are selected by --dataset and can be overridden on the CLI.",
+    "epochs": 30,
+    "dim_v": 64,
+    "dim_e": 64,
+    "lam": 0.5,
+    "lr": 0.001,
+    "batch_size": 256,
+    "dropout": 0.5,
+    "train_ratio": 0.8,
+    "val_ratio": 0.1,
+    "min_seq_len": 10,
+    "seed": 42
+}

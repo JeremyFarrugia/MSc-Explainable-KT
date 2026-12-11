@@ -1,0 +1,8 @@
+{
+  "id": "A1_exkt_full",
+  "tag": "A1_exkt_full",
+  "model": "e-xkt",
+  "description": "Full e-XKT using the tuned e-XKT configuration.",
+  "base_best_config": "configs/selected/assist2009_exkt.json",
+  "overrides": {}
+}

@@ -1,0 +1,133 @@
+{
+  "version": 2,
+  "dataset": "synthetic5",
+  "description": "Synthetic-5 tests.",
+  "original_suite_ids": ["M1_xkt", "P1_pxkt_full", "P2_no_item_discrimination", "P3_no_dina", "P4_no_engagement", "P5_soft_routing_unrestricted", "P6_soft_routing_aligned"],
+  "extension_suite_ids": ["P1w_pxkt_full_guess050", "P2w_no_item_discrimination_guess050", "P4w_no_engagement_guess050", "P5w_soft_routing_unrestricted_guess050", "P6w_soft_routing_aligned_guess050", "P7_a4b_correctness_rpe_guess015", "P8_a4b_correctness_rpe_guess050"],
+  "ablations": [
+    {
+      "id": "M1_xkt",
+      "model": "xkt",
+      "description": "Tuned original XKT baseline.",
+      "overrides": {}
+    },
+    {
+      "id": "P1_pxkt_full",
+      "model": "e-xkt",
+      "description": "Full tuned P-XKT with response-time channels disabled.",
+      "overrides": {}
+    },
+    {
+      "id": "P2_no_item_discrimination",
+      "model": "e-xkt",
+      "description": "Tests whether a learned discrimination term helps despite the generator using discrimination 1.",
+      "overrides": {
+        "use_item_disc": false,
+        "lambda_item_disc_mean": 0.0
+      }
+    },
+    {
+      "id": "P3_no_dina",
+      "model": "e-xkt",
+      "description": "Removes neural guess/slip modulation; Synthetic-5 uses a fixed 0.25 guessing parameter.",
+      "overrides": {
+        "use_dina": false
+      }
+    },
+    {
+      "id": "P4_no_engagement",
+      "model": "e-xkt",
+      "description": "Tests whether the unobserved engagement state invents structure in data generated without engagement.",
+      "overrides": {
+        "use_engagement": false
+      }
+    },
+    {
+      "id": "P5_soft_routing_unrestricted",
+      "model": "e-xkt",
+      "description": "Unmasks all KCs with no tag-alignment penalty.",
+      "overrides": {
+        "kc_attention_mode": "soft",
+        "kc_recency_mode": "expert",
+        "lambda_kc_alignment": 0.0
+      }
+    },
+    {
+      "id": "P6_soft_routing_aligned",
+      "model": "e-xkt",
+      "description": "Unmasks all KCs with the predeclared strict tag-set alignment penalty.",
+      "overrides": {
+        "kc_attention_mode": "soft",
+        "kc_recency_mode": "expert",
+        "lambda_kc_alignment": 0.1
+      }
+    },
+    {
+      "id": "P1w_pxkt_full_guess050",
+      "model": "e-xkt",
+      "description": "P1 sensitivity counterpart with the item-level guessing ceiling widened from 0.15 to 0.5.",
+      "overrides": {
+        "guess_ceiling": 0.5
+      }
+    },
+    {
+      "id": "P2w_no_item_discrimination_guess050",
+      "model": "e-xkt",
+      "description": "P2 sensitivity counterpart with no item discrimination and guessing ceiling 0.5.",
+      "overrides": {
+        "use_item_disc": false,
+        "lambda_item_disc_mean": 0.0,
+        "guess_ceiling": 0.5
+      }
+    },
+    {
+      "id": "P4w_no_engagement_guess050",
+      "model": "e-xkt",
+      "description": "P4 no-RPE sensitivity counterpart; item-level guessing remains active with ceiling 0.5 and slip uses the scalar fallback.",
+      "overrides": {
+        "use_engagement": false,
+        "guess_ceiling": 0.5
+      }
+    },
+    {
+      "id": "P5w_soft_routing_unrestricted_guess050",
+      "model": "e-xkt",
+      "description": "P5 unrestricted soft-routing counterpart with guessing ceiling 0.5.",
+      "overrides": {
+        "kc_attention_mode": "soft",
+        "kc_recency_mode": "expert",
+        "lambda_kc_alignment": 0.0,
+        "guess_ceiling": 0.5
+      }
+    },
+    {
+      "id": "P6w_soft_routing_aligned_guess050",
+      "model": "e-xkt",
+      "description": "P6 aligned soft-routing counterpart with guessing ceiling 0.5.",
+      "overrides": {
+        "kc_attention_mode": "soft",
+        "kc_recency_mode": "expert",
+        "lambda_kc_alignment": 0.1,
+        "guess_ceiling": 0.5
+      }
+    },
+    {
+      "id": "P7_a4b_correctness_rpe_guess015",
+      "model": "e-xkt",
+      "description": "Synthetic A4b: ART absent and correctness gradients train the RPE through slip and internalisation heads; historical guessing ceiling 0.15.",
+      "overrides": {
+        "rpe_gradient_policy": "correctness",
+        "guess_ceiling": 0.15
+      }
+    },
+    {
+      "id": "P8_a4b_correctness_rpe_guess050",
+      "model": "e-xkt",
+      "description": "Synthetic A4b with correctness-trained RPE, no ART, and guessing ceiling 0.5.",
+      "overrides": {
+        "rpe_gradient_policy": "correctness",
+        "guess_ceiling": 0.5
+      }
+    }
+  ]
+}

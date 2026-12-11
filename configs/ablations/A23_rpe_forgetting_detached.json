@@ -1,0 +1,12 @@
+{
+  "id": "A23_rpe_forgetting_detached",
+  "tag": "A23_rpe_forgetting_detached",
+  "model": "e-xkt",
+  "description": "A1 with the response-process state producing a learned per-step forgetting gate; correctness gradients stop before the recurrent RPE state.",
+  "base_best_config": "configs/selected/assist2009_exkt.json",
+  "overrides": {
+    "forgetting_mode": "rpe",
+    "rpe_gradient_policy": "detached",
+    "forgetting_gradient_policy": "detached"
+  }
+}

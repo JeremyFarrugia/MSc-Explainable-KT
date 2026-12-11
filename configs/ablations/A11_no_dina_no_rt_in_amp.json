@@ -1,0 +1,11 @@
+{
+  "id": "A11_no_dina_no_rt_in_amp",
+  "tag": "A11_no_dina_no_rt_in_amp",
+  "model": "e-xkt",
+  "description": "Full e-XKT with DINA-style slip/guess modulation and RT-in-AMP disabled.",
+  "base_best_config": "configs/selected/assist2009_exkt.json",
+  "overrides": {
+    "use_dina": false,
+    "use_rt_in_amp": false
+  }
+}

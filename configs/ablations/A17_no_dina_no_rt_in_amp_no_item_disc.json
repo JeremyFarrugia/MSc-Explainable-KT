@@ -1,0 +1,12 @@
+{
+  "id": "A17_no_dina_no_rt_in_amp_no_item_disc",
+  "tag": "A17_no_dina_no_rt_in_amp_no_item_disc",
+  "model": "e-xkt",
+  "description": "Full e-XKT with DINA disabled, RT removed from AMP, and item discrimination disabled.",
+  "base_best_config": "configs/selected/assist2009_exkt.json",
+  "overrides": {
+    "use_dina": false,
+    "use_rt_in_amp": false,
+    "use_item_disc": false
+  }
+}

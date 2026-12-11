@@ -1,0 +1,11 @@
+{
+  "id": "A15_no_item_disc_tanh_difficulty",
+  "tag": "A15_no_item_disc_tanh_difficulty",
+  "model": "e-xkt",
+  "description": "Full e-XKT with item discrimination disabled and tanh-based item difficulty enabled.",
+  "base_best_config": "configs/selected/assist2009_exkt.json",
+  "overrides": {
+    "use_item_disc": false,
+    "tanh_difficulty": true
+  }
+}

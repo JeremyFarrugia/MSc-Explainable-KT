@@ -1,0 +1,12 @@
+{
+  "id": "A19_unmasked_kc_attention",
+  "tag": "A19_unmasked_kc_attention",
+  "model": "e-xkt",
+  "description": "Full e-XKT with unrestricted KC attention, no tag-alignment penalty, and expert-tag recency.",
+  "base_best_config": "configs/selected/assist2009_exkt.json",
+  "overrides": {
+    "kc_attention_mode": "soft",
+    "kc_recency_mode": "expert",
+    "lambda_kc_alignment": 0.0
+  }
+}

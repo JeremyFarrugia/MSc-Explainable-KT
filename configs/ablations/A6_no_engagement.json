@@ -1,0 +1,10 @@
+{
+  "id": "A6_no_engagement",
+  "tag": "A6_no_engagement",
+  "model": "e-xkt",
+  "description": "e-XKT with the response-process engagement GRU disabled.",
+  "base_best_config": "configs/selected/assist2009_exkt.json",
+  "overrides": {
+    "use_engagement": false
+  }
+}

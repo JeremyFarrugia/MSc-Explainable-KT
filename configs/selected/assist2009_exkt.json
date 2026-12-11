@@ -1,0 +1,26 @@
+{
+  "dataset": "assist2009",
+  "model": "e-xkt",
+  "study_name": "exkt-tune-v1",
+  "best_trial": 45,
+  "best_params": {
+    "lr": 0.0003599244807025354,
+    "weight_decay": 0.000028376387204148333,
+    "c_theta": 4,
+    "lambda_rt": 0.25,
+    "lambda_item_disc_mean": 0.1
+  },
+  "resolved_config": {
+    "lr": 0.0003599244807025354,
+    "weight_decay": 0.000028376387204148333,
+    "c_theta": 4,
+    "lambda_rt": 0.25,
+    "lambda_item_disc_mean": 0.1,
+    "use_item_disc": true,
+    "use_dina": true,
+    "use_aux_time": true,
+    "use_rt_in_amp": true,
+    "use_engagement": true,
+    "eng_hidden_dim": 64
+  }
+}

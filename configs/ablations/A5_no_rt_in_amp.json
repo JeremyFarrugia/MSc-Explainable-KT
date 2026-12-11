@@ -1,0 +1,10 @@
+{
+  "id": "A5_no_rt_in_amp",
+  "tag": "A5_no_rt_in_amp",
+  "model": "e-xkt",
+  "description": "Full e-XKT without current-step response time as an AMP input.",
+  "base_best_config": "configs/selected/assist2009_exkt.json",
+  "overrides": {
+    "use_rt_in_amp": false
+  }
+}

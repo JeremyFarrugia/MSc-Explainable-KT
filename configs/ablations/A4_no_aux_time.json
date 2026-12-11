@@ -1,0 +1,10 @@
+{
+  "id": "A4_no_aux_time",
+  "tag": "A4_no_aux_time",
+  "model": "e-xkt",
+  "description": "Full e-XKT with auxiliary response-time prediction disabled.",
+  "base_best_config": "configs/selected/assist2009_exkt.json",
+  "overrides": {
+    "use_aux_time": false
+  }
+}

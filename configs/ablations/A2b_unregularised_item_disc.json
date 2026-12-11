@@ -1,0 +1,11 @@
+{
+  "id": "A2b_unregularised_item_disc",
+  "tag": "A2b_unregularised_item_disc",
+  "model": "e-xkt",
+  "description": "Full e-XKT with item discrimination enabled but no mean-discrimination regularisation.",
+  "base_best_config": "configs/selected/assist2009_exkt.json",
+  "overrides": {
+    "use_item_disc": true,
+    "lambda_item_disc_mean": 0.0
+  }
+}

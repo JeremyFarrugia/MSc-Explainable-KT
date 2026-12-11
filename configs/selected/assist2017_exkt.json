@@ -1,0 +1,27 @@
+{
+  "dataset": "assist2017",
+  "model": "e-xkt",
+  "study_name": "assist2017_seed42",
+  "best_trial": 27,
+  "best_params": {
+    "lr": 0.002561303827688397,
+    "weight_decay": 0.00009905482862479686,
+    "c_theta": 4,
+    "lambda_rt": 0.05,
+    "lambda_item_disc_mean": 0.05
+  },
+  "resolved_config": {
+    "lr": 0.002561303827688397,
+    "weight_decay": 0.00009905482862479686,
+    "c_theta": 4,
+    "lambda_rt": 0.05,
+    "lambda_item_disc_mean": 0.05,
+    "use_item_disc": true,
+    "use_dina": true,
+    "use_aux_time": true,
+    "use_rt_in_amp": true,
+    "use_engagement": true,
+    "eng_hidden_dim": 64,
+    "tanh_difficulty": false
+  }
+}

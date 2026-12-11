@@ -1,0 +1,6 @@
+{
+    "_comment": "Preprocessing defaults. --input and --output must always be supplied on the CLI.",
+    "adapter": "assistments2009",
+    "min_seq_len": 10,
+    "merge_kcs": true
+}

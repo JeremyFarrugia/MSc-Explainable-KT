@@ -1,0 +1,11 @@
+{
+  "id": "M2_xkt_softmax_rho",
+  "tag": "M2_xkt_softmax_rho",
+  "model": "xkt",
+  "description": "XKT baseline with masked softmax selective perception.",
+  "base_best_config": "configs/selected/assist2009_xkt.json",
+  "overrides": {
+    "softmax_slp": true,
+    "normalise_slp": false
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "M1_xkt_baseline",
+  "tag": "M1_xkt_baseline",
+  "model": "xkt",
+  "description": "Baseline XKT using the tuned XKT configuration.",
+  "base_best_config": "configs/selected/assist2009_xkt.json",
+  "overrides": {}
+}

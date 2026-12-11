@@ -1,0 +1,11 @@
+{
+  "id": "A7_no_engagement_no_dina",
+  "tag": "A7_no_engagement_no_dina",
+  "model": "e-xkt",
+  "description": "e-XKT with both engagement GRU and DINA modulation disabled.",
+  "base_best_config": "configs/selected/assist2009_exkt.json",
+  "overrides": {
+    "use_engagement": false,
+    "use_dina": false
+  }
+}

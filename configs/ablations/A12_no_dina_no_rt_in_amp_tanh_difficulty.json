@@ -1,0 +1,12 @@
+{
+  "id": "A12_no_dina_no_rt_in_amp_tanh_difficulty",
+  "tag": "A12_no_dina_no_rt_in_amp_tanh_difficulty",
+  "model": "e-xkt",
+  "description": "Full e-XKT with DINA disabled, RT removed from AMP, and tanh-based item difficulty enabled.",
+  "base_best_config": "configs/selected/assist2009_exkt.json",
+  "overrides": {
+    "use_dina": false,
+    "use_rt_in_amp": false,
+    "tanh_difficulty": true
+  }
+}
